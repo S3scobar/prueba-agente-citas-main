@@ -1,0 +1,20 @@
+"""El ciclo se prueba con un modelo falso: se reemplaza llamar_modelo."""
+from types import SimpleNamespace
+
+import agente
+
+
+def texto(contenido):
+    bloque = SimpleNamespace(type="text", text=contenido)
+    return SimpleNamespace(stop_reason="end_turn", content=[bloque])
+
+
+def usa(nombre, datos):
+    bloque = SimpleNamespace(type="tool_use", id="t1", name=nombre, input=datos)
+    return SimpleNamespace(stop_reason="tool_use", content=[bloque])
+
+
+def test_ejecuta_la_herramienta_y_responde(monkeypatch):
+    guion = [usa("consultar_cita", {"cita_id": "C1"}), texto("Tu cita es a las 15:00.")]
+    monkeypatch.setattr(agente, "llamar_modelo", lambda *args: guion.pop(0))
+    assert agente.ejecutar_agente("¿a qué hora es la cita C1?") == "Tu cita es a las 15:00."
