@@ -38,6 +38,8 @@ def _modelo_simulado(tools: list, mensajes: list):
         salida = json.loads(contenido[0]["content"])
         return _texto("[simulado] Resultado: " + json.dumps(salida, ensure_ascii=False))
 
+    # El simulado solo "ve" herramientas que estén en TOOLS_SCHEMA: si cancelar_cita o
+    # buscar_informacion no se registran allí (herramientas.py), responde que no las tiene.
     disponibles = {t["name"] for t in tools}
     minusculas = contenido.lower()
     cita = re.search(r"\bc\d+\b", minusculas)

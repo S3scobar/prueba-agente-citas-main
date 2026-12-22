@@ -18,6 +18,17 @@ No necesitas clave de API. Sin `ANTHROPIC_API_KEY`, el chat usa un **modelo simu
 
 Mensajes para probar: `¿cómo está la cita C1?` · `agenda una cita para Ana el 2026-12-28 a las 10:00`
 
+## Mapa del proyecto (dónde va cada cosa)
+| Archivo | Rol | Tareas que lo tocan |
+|---|---|---|
+| `agente.py` | Ciclo: modelo → herramienta → modelo. Decide cuándo parar. | 1 (límite de iteraciones), opcional (guardarraíl), `SYSTEM` |
+| `herramientas.py` | Datos, esquemas (`TOOLS_SCHEMA`), funciones y registro (`FUNCIONES`). Aquí viven las reglas de negocio. | 1 (doble reserva), 2, 3 |
+| `modelo.py` | Modelo real o simulado. No se modifica. | Ninguna |
+| `docs/*.md` | Fuente de conocimiento para `buscar_informacion`. | 3 (solo lectura) |
+| `tests/` | Pruebas con modelo falso. | 1, 2, 3 |
+
+Los puntos exactos están marcados con comentarios `ERROR REPORTADO` y `AÑADIR AQUÍ` en el código.
+
 ## Tareas
 
 ### 1. Corrige dos problemas reportados
@@ -45,7 +56,7 @@ Mensajes para probar: `¿cómo está la cita C1?` · `agenda una cita para Ana e
 
 ### Opcional, si te sobra tiempo
 
-- Un guardarraíl de entrada (mensajes vacíos, muy largos o con prompt injection).
+- Un guardarraíl de entrada (mensajes vacíos, muy largos o con prompt injection). ---- Listo
 
 ## Entrega
 
